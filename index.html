@@ -2,252 +2,246 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
-  <title>NZIKI platform</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>NZIKI platform</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #111111;
-      color: white;
-      min-height: 100vh;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 7%;
-      border-bottom: 1px solid #333;
-    }
-
-    .logo {
-      font-size: 34px;
-      font-weight: 900;
-      color: #ffd600;
-      letter-spacing: 2px;
-    }
-
-    .logo small {
-      display: block;
-      color: white;
-      font-size: 12px;
-      letter-spacing: 5px;
-      text-align: center;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 14px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 90px 20px 70px;
-      background:
-        radial-gradient(ellipse at center, #5b1015 0%, #241012 40%, #111 75%);
-    }
-
-    .music {
-      font-size: 65px;
-      margin-bottom: 25px;
-      color: #ffd600;
-      letter-spacing: 12px;
-    }
-
-    h1 {
-      font-size: clamp(45px, 9vw, 85px);
-      color: #d71920;
-      font-weight: 900;
-      letter-spacing: 4px;
-    }
-
-    .platform {
-      color: #d4af37;
-      font-size: 17px;
-      letter-spacing: 9px;
-      margin: 5px 0 25px;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto 30px;
-      line-height: 1.7;
-      color: #eeeeee;
-      font-size: 17px;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 15px 30px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .primary {
-      background: #d71920;
-      color: white;
-    }
-
-    .secondary {
-      background: #ffd600;
-      color: #111;
-    }
-
-    .features {
-      padding: 55px 7%;
-      text-align: center;
-    }
-
-    .features h2 {
-      color: #d4af37;
-      margin-bottom: 30px;
-      font-size: 28px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: #202020;
-      border: 1px solid #444;
-      border-radius: 12px;
-      padding: 28px 15px;
-    }
-
-    .card span {
-      font-size: 35px;
-    }
-
-    .card h3 {
-      color: #ffd600;
-      margin: 15px 0 10px;
-    }
-
-    .card p {
-      color: #ccc;
-      line-height: 1.5;
-      font-size: 14px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #aaa;
-      border-top: 1px solid #333;
-      font-size: 13px;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 18px;
-      }
-
-      nav a {
-        margin-left: 9px;
-        font-size: 12px;
-      }
-
-      .hero {
-        padding-top: 65px;
-      }
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#111;color:white;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #333}
+.logo{font-size:34px;font-weight:900;color:#ffd600;letter-spacing:2px}
+.logo small{display:block;color:white;font-size:12px;letter-spacing:5px;text-align:center}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{text-align:center;padding:90px 20px 70px;background:radial-gradient(ellipse at center,#5b1015 0%,#241012 40%,#111 75%)}
+.music{font-size:65px;margin-bottom:25px;color:#ffd600;letter-spacing:12px}
+h1{font-size:clamp(45px,9vw,85px);color:#d71920;font-weight:900;letter-spacing:4px}
+.platform{color:#d4af37;font-size:17px;letter-spacing:9px;margin:5px 0 25px}
+.hero p{max-width:620px;margin:0 auto 30px;line-height:1.7;color:#eee;font-size:17px}
+.buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 30px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer;font-size:15px}
+.primary{background:#d71920;color:white}
+.secondary{background:#ffd600;color:#111}
+.features{padding:55px 7%;text-align:center}
+.features h2{color:#d4af37;margin-bottom:30px;font-size:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:#202020;border:1px solid #444;border-radius:12px;padding:28px 15px}
+.card span{font-size:35px}
+.card h3{color:#ffd600;margin:15px 0 10px}
+.card p{color:#ccc;line-height:1.5;font-size:14px}
+footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #333;font-size:13px}
+.panel{max-width:440px;margin:55px auto;padding:30px;background:#202020;border:1px solid #444;border-radius:14px}
+.panel h2{text-align:center;color:#ffd600;margin-bottom:22px}
+.panel input{width:100%;padding:14px;margin:9px 0;background:#111;color:white;border:1px solid #555;border-radius:7px;font-size:15px}
+.panel .btn{width:100%;margin-top:12px}
+.panel p{text-align:center;color:#ccc;margin-top:18px;line-height:1.6}
+.panel a{color:#ffd600;cursor:pointer}
+.message{text-align:center;margin:15px 0;color:#ffd600;line-height:1.5}
+.hidden{display:none!important}
+#dashboard{text-align:center;padding:70px 20px}
+#dashboard h2{color:#ffd600;margin-bottom:20px}
+@media(max-width:600px){
+header{padding:18px}
+nav a{margin-left:9px;font-size:12px}
+.hero{padding-top:65px}
+.panel{margin:30px 15px}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">
-      NZIKI
-      <small>platform</small>
+<header>
+  <div class="logo">NZIKI<small>platform</small></div>
+  <nav>
+    <a href="#" onclick="showHome();return false">Home</a>
+    <a href="#services" onclick="showHome();return false">Huduma</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="home">
+  <section class="hero">
+    <div class="music">♫ ♪ 🎧 ♪ ♫</div>
+    <h1>NZIKI</h1>
+    <div class="platform">platform</div>
+    <p>
+      Jukwaa la kukuza na kutangaza video zako.
+      Ungana na watazamaji halisi, gundua maudhui
+      mapya na panua hadhira yako.
+    </p>
+    <div class="buttons">
+      <button class="btn primary" onclick="showLogin()">Ingia</button>
+      <button class="btn secondary" onclick="showSignup()">Jisajili</button>
     </div>
+  </section>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#services">Huduma</a>
-    </nav>
-  </header>
+  <section class="features" id="services">
+    <h2>Huduma za NZIKI</h2>
+    <div class="cards">
+      <div class="card"><span>▶️</span><h3>YouTube</h3><p>Tangaza video zako za YouTube na Shorts.</p></div>
+      <div class="card"><span>🎵</span><h3>TikTok</h3><p>Wafikie watazamaji wa maudhui ya TikTok.</p></div>
+      <div class="card"><span>🌐</span><h3>Facebook</h3><p>Panua usambazaji wa video zako Facebook.</p></div>
+      <div class="card"><span>🤝</span><h3>Mialiko</h3><p>Alika watu wengine kujiunga na NZIKI.</p></div>
+    </div>
+  </section>
+</section>
 
-  <main>
-    <section class="hero" id="home">
+<section id="login" class="panel hidden">
+  <h2>Ingia NZIKI</h2>
+  <form id="loginForm">
+    <input id="loginEmail" type="email" placeholder="Barua pepe" required>
+    <input id="loginPassword" type="password" placeholder="Nenosiri" required>
+    <button class="btn primary" type="submit">Ingia</button>
+  </form>
+  <div id="loginMessage" class="message"></div>
+  <p>Huna akaunti? <a onclick="showSignup()">Jisajili hapa</a></p>
+  <p><a onclick="showHome()">Rudi mwanzo</a></p>
+</section>
 
-      <div class="music">♫ ♪ 🎧 ♪ ♫</div>
+<section id="signup" class="panel hidden">
+  <h2>Fungua Akaunti NZIKI</h2>
+  <form id="signupForm">
+    <input id="signupName" type="text" placeholder="Jina lako" required>
+    <input id="signupEmail" type="email" placeholder="Barua pepe" required>
+    <input id="signupPassword" type="password" placeholder="Tengeneza nenosiri (angalau herufi 6)" minlength="6" required>
+    <button class="btn secondary" type="submit">Jisajili</button>
+  </form>
+  <div id="signupMessage" class="message"></div>
+  <p>Tayari una akaunti? <a onclick="showLogin()">Ingia hapa</a></p>
+  <p><a onclick="showHome()">Rudi mwanzo</a></p>
+</section>
 
-      <h1>NZIKI</h1>
-      <div class="platform">platform</div>
+<section id="dashboard" class="hidden">
+  <h2>Karibu NZIKI!</h2>
+  <p>Umefanikiwa kuingia kwenye akaunti yako.</p>
+  <p id="userEmail" style="margin:20px"></p>
+  <button class="btn primary" onclick="logout()">Logout</button>
+</section>
 
-      <p>
-        Jukwaa la kukuza na kutangaza video zako.
-        Ungana na watazamaji halisi, gundua maudhui
-        mapya na panua hadhira yako.
-      </p>
+</main>
 
-      <div class="buttons">
-        <a class="btn primary" href="#login">Ingia</a>
-        <a class="btn secondary" href="#signup">Jisajili</a>
-      </div>
+<footer>© 2026 NZIKI platform. All rights reserved.</footer>
 
-    </section>
+<script>
+const SUPABASE_URL = "https://wukayeyndykpolofyiuz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_woWzhDpXRwSX44XkGjabNw_NQmJMwJc";
 
-    <section class="features" id="services">
-      <h2>Huduma za NZIKI</h2>
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-      <div class="cards">
+function hideAll() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("signup").classList.add("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+}
 
-        <div class="card">
-          <span>▶️</span>
-          <h3>YouTube</h3>
-          <p>Tangaza video zako za YouTube na Shorts.</p>
-        </div>
+function showHome() {
+  hideAll();
+  document.getElementById("home").classList.remove("hidden");
+}
 
-        <div class="card">
-          <span>🎵</span>
-          <h3>TikTok</h3>
-          <p>Wafikie watazamaji wa maudhui ya TikTok.</p>
-        </div>
+function showLogin() {
+  hideAll();
+  document.getElementById("login").classList.remove("hidden");
+}
 
-        <div class="card">
-          <span>🌐</span>
-          <h3>Facebook</h3>
-          <p>Panua usambazaji wa video zako Facebook.</p>
-        </div>
+function showSignup() {
+  hideAll();
+  document.getElementById("signup").classList.remove("hidden");
+}
 
-        <div class="card">
-          <span>🤝</span>
-          <h3>Mialiko</h3>
-          <p>Alika watu wengine kujiunga na NZIKI.</p>
-        </div>
+function showDashboard(user) {
+  hideAll();
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("userEmail").textContent = user.email;
+}
 
-      </div>
-    </section>
-  </main>
+document.getElementById("signupForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-  <footer>
-    © 2026 NZIKI platform. All rights reserved.
-  </footer>
+  const message = document.getElementById("signupMessage");
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  message.textContent = "Inatengeneza akaunti...";
+
+  const {data, error} = await db.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {full_name: name}
+    }
+  });
+
+  if (error) {
+    message.textContent = "Imeshindikana: " + error.message;
+    return;
+  }
+
+  if (data.session) {
+    showDashboard(data.user);
+  } else {
+    message.textContent = "Akaunti imetengenezwa! Angalia barua pepe yako kuthibitisha akaunti, kisha ingia.";
+    document.getElementById("signupForm").reset();
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const message = document.getElementById("loginMessage");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  message.textContent = "Inaingia...";
+
+  const {data, error} = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Imeshindikana: " + error.message;
+    return;
+  }
+
+  showDashboard(data.user);
+});
+
+async function logout() {
+  const {error} = await db.auth.signOut();
+
+  if (error) {
+    alert("Imeshindikana kutoka: " + error.message);
+    return;
+  }
+
+  showHome();
+}
+
+db.auth.getSession().then(({data}) => {
+  if (data.session) {
+    showDashboard(data.session.user);
+  } else {
+    showHome();
+  }
+});
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session) {
+    showDashboard(session.user);
+  }
+});
+</script>
 
 </body>
 </html>
