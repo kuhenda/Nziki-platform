@@ -1,247 +1,189 @@
-
 <!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111111">
-<title>NZIKI platform</title>
-
+<title>NZIKI Platform</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#111;color:white;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #333}
-.logo{font-size:34px;font-weight:900;color:#ffd600;letter-spacing:2px}
-.logo small{display:block;color:white;font-size:12px;letter-spacing:5px;text-align:center}
-nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:90px 20px 70px;background:radial-gradient(ellipse at center,#5b1015 0%,#241012 40%,#111 75%)}
-.music{font-size:65px;margin-bottom:25px;color:#ffd600;letter-spacing:12px}
-h1{font-size:clamp(45px,9vw,85px);color:#d71920;font-weight:900;letter-spacing:4px}
-.platform{color:#d4af37;font-size:17px;letter-spacing:9px;margin:5px 0 25px}
-.hero p{max-width:620px;margin:0 auto 30px;line-height:1.7;color:#eee;font-size:17px}
-.buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
-.btn{display:inline-block;padding:15px 30px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer;font-size:15px}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 5%;border-bottom:1px solid #333;background:#171717;position:sticky;top:0;z-index:5}
+.logo{font-size:30px;font-weight:900;color:#ffd600;letter-spacing:2px}
+.logo small{display:block;color:white;font-size:10px;text-align:center;letter-spacing:4px}
+nav{display:flex;gap:12px;flex-wrap:wrap}
+button{cursor:pointer}
+.btn{padding:12px 20px;border:0;border-radius:7px;font-weight:bold}
 .primary{background:#d71920;color:white}
 .secondary{background:#ffd600;color:#111}
-.features{padding:55px 7%;text-align:center}
-.features h2{color:#d4af37;margin-bottom:30px;font-size:28px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.card{background:#202020;border:1px solid #444;border-radius:12px;padding:28px 15px}
-.card span{font-size:35px}
-.card h3{color:#ffd600;margin:15px 0 10px}
-.card p{color:#ccc;line-height:1.5;font-size:14px}
-footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #333;font-size:13px}
-.panel{max-width:440px;margin:55px auto;padding:30px;background:#202020;border:1px solid #444;border-radius:14px}
-.panel h2{text-align:center;color:#ffd600;margin-bottom:22px}
-.panel input{width:100%;padding:14px;margin:9px 0;background:#111;color:white;border:1px solid #555;border-radius:7px;font-size:15px}
-.panel .btn{width:100%;margin-top:12px}
-.panel p{text-align:center;color:#ccc;margin-top:18px;line-height:1.6}
-.panel a{color:#ffd600;cursor:pointer}
-.message{text-align:center;margin:15px 0;color:#ffd600;line-height:1.5}
+.dark{background:#333;color:white}
+.hero{text-align:center;padding:75px 20px;background:radial-gradient(ellipse,#5b1015,#111 75%)}
+.hero h1{font-size:65px;color:#d71920}
+.hero p{max-width:600px;margin:20px auto;line-height:1.7}
+.features{padding:45px 7%;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:25px}
+.card,.panel,.post,.track{background:#202020;border:1px solid #444;border-radius:12px;padding:20px}
+.card h3{color:#ffd600;margin:12px}
+.panel{max-width:450px;margin:35px auto}
+.panel h2{color:#ffd600;text-align:center;margin-bottom:20px}
+input,textarea{width:100%;padding:13px;margin:7px 0;background:#111;color:white;border:1px solid #555;border-radius:7px;font-size:15px}
+textarea{min-height:85px;resize:vertical}
 .hidden{display:none!important}
-#dashboard{text-align:center;padding:70px 20px}
-#dashboard h2{color:#ffd600;margin-bottom:20px}
-@media(max-width:600px){
-header{padding:18px}
-nav a{margin-left:9px;font-size:12px}
-.hero{padding-top:65px}
-.panel{margin:30px 15px}
-}
+.message{color:#ffd600;text-align:center;margin:12px 0;line-height:1.5}
+#dashboard{max-width:900px;margin:auto;padding:25px 15px}
+.dash-title{color:#ffd600;margin-bottom:15px}
+.menu{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.menu button{flex:1;min-width:100px}
+.section{margin:20px 0}
+.section h3{color:#ffd600;margin-bottom:12px}
+.post{margin:15px 0}
+.post-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+.post img,.post video{width:100%;max-height:450px;object-fit:contain;margin:10px 0;border-radius:8px;background:#080808}
+.post p{line-height:1.6;white-space:pre-wrap}
+.post-actions{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+.post-actions button{padding:9px 13px;border:0;border-radius:6px;background:#333;color:white}
+.post-actions button.liked{background:#d71920}
+.comment{padding:9px;border-top:1px solid #444;color:#ddd;font-size:14px}
+.track{margin:12px 0}
+.track audio{width:100%;margin-top:10px}
+.track small{color:#aaa}
+.profile-info{line-height:1.8;color:#ddd}
+footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #333;margin-top:40px}
+@media(max-width:600px){header{padding:12px}.logo{font-size:24px}nav{gap:5px}nav button{padding:9px;font-size:12px}.hero h1{font-size:48px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">NZIKI<small>platform</small></div>
-  <nav>
-    <a href="#" onclick="showHome();return false">Home</a>
-    <a href="#services" onclick="showHome();return false">Huduma</a>
-  </nav>
+<div class="logo">NZIKI<small>PLATFORM</small></div>
+<nav>
+<button class="btn dark" onclick="showHome()">Home</button>
+<button class="btn secondary" onclick="showLogin()">Ingia</button>
+</nav>
 </header>
-
 <main>
-
 <section id="home">
-  <section class="hero">
-    <div class="music">♫ ♪ 🎧 ♪ ♫</div>
-    <h1>NZIKI</h1>
-    <div class="platform">platform</div>
-    <p>
-      Jukwaa la kukuza na kutangaza video zako.
-      Ungana na watazamaji halisi, gundua maudhui
-      mapya na panua hadhira yako.
-    </p>
-    <div class="buttons">
-      <button class="btn primary" onclick="showLogin()">Ingia</button>
-      <button class="btn secondary" onclick="showSignup()">Jisajili</button>
-    </div>
-  </section>
-
-  <section class="features" id="services">
-    <h2>Huduma za NZIKI</h2>
-    <div class="cards">
-      <div class="card"><span>▶️</span><h3>YouTube</h3><p>Tangaza video zako za YouTube na Shorts.</p></div>
-      <div class="card"><span>🎵</span><h3>TikTok</h3><p>Wafikie watazamaji wa maudhui ya TikTok.</p></div>
-      <div class="card"><span>🌐</span><h3>Facebook</h3><p>Panua usambazaji wa video zako Facebook.</p></div>
-      <div class="card"><span>🤝</span><h3>Mialiko</h3><p>Alika watu wengine kujiunga na NZIKI.</p></div>
-    </div>
-  </section>
+<div class="hero">
+<div style="font-size:55px;color:#ffd600">♫ 🎧 ♪</div>
+<h1>NZIKI</h1>
+<p>Jukwaa la muziki, matangazo na mtandao wa kijamii. Ungana na watu, shiriki maudhui na kukuza kazi zako.</p>
+<button class="btn primary" onclick="showLogin()">Ingia</button>
+<button class="btn secondary" onclick="showSignup()">Jisajili</button>
+</div>
+<section class="features">
+<h2 style="color:#d4af37">Huduma za NZIKI</h2>
+<div class="cards">
+<div class="card"><span>🎵</span><h3>Music Promotion</h3><p>Pakia na shiriki muziki wako.</p></div>
+<div class="card"><span>📱</span><h3>Social Network</h3><p>Shiriki machapisho na video.</p></div>
+<div class="card"><span>❤️</span><h3>Likes & Comments</h3><p>Wasiliana na watumiaji.</p></div>
+<div class="card"><span>👥</span><h3>Community</h3><p>Ungana na watu wengine.</p></div>
+</div>
 </section>
-
+</section>
 <section id="login" class="panel hidden">
-  <h2>Ingia NZIKI</h2>
-  <form id="loginForm">
-    <input id="loginEmail" type="email" placeholder="Barua pepe" required>
-    <input id="loginPassword" type="password" placeholder="Nenosiri" required>
-    <button class="btn primary" type="submit">Ingia</button>
-  </form>
-  <div id="loginMessage" class="message"></div>
-  <p>Huna akaunti? <a onclick="showSignup()">Jisajili hapa</a></p>
-  <p><a onclick="showHome()">Rudi mwanzo</a></p>
+<h2>Ingia NZIKI</h2>
+<form id="loginForm">
+<input id="loginEmail" type="email" placeholder="Barua pepe" required>
+<input id="loginPassword" type="password" placeholder="Nenosiri" required>
+<button class="btn primary" style="width:100%">Ingia</button>
+</form>
+<div id="loginMessage" class="message"></div>
+<p style="text-align:center;margin-top:15px">Huna akaunti? <a style="color:#ffd600" onclick="showSignup()">Jisajili</a></p>
 </section>
-
 <section id="signup" class="panel hidden">
-  <h2>Fungua Akaunti NZIKI</h2>
-  <form id="signupForm">
-    <input id="signupName" type="text" placeholder="Jina lako" required>
-    <input id="signupEmail" type="email" placeholder="Barua pepe" required>
-    <input id="signupPassword" type="password" placeholder="Tengeneza nenosiri (angalau herufi 6)" minlength="6" required>
-    <button class="btn secondary" type="submit">Jisajili</button>
-  </form>
-  <div id="signupMessage" class="message"></div>
-  <p>Tayari una akaunti? <a onclick="showLogin()">Ingia hapa</a></p>
-  <p><a onclick="showHome()">Rudi mwanzo</a></p>
+<h2>Jisajili NZIKI</h2>
+<form id="signupForm">
+<input id="signupName" placeholder="Jina lako" required>
+<input id="signupEmail" type="email" placeholder="Barua pepe" required>
+<input id="signupPassword" type="password" minlength="6" placeholder="Nenosiri (angalau herufi 6)" required>
+<button class="btn secondary" style="width:100%">Jisajili</button>
+</form>
+<div id="signupMessage" class="message"></div>
+<p style="text-align:center;margin-top:15px">Tayari una akaunti? <a style="color:#ffd600" onclick="showLogin()">Ingia</a></p>
 </section>
-
 <section id="dashboard" class="hidden">
-  <h2>Karibu NZIKI!</h2>
-  <p>Umefanikiwa kuingia kwenye akaunti yako.</p>
-  <p id="userEmail" style="margin:20px"></p>
-  <button class="btn primary" onclick="logout()">Logout</button>
+<h2 class="dash-title">Karibu NZIKI!</h2>
+<p id="userEmail"></p>
+<div class="menu">
+<button class="btn primary" onclick="showTab('feed')">Feed</button>
+<button class="btn dark" onclick="showTab('profile')">Wasifu</button>
+<button class="btn dark" onclick="showTab('music')">Muziki</button>
+<button class="btn dark" onclick="logout()">Toka</button>
+</div>
+<div id="feedTab" class="section">
+<div class="card">
+<h3>Shiriki na NZIKI</h3>
+<form id="postForm">
+<textarea id="postContent" placeholder="Unafikiria nini?"></textarea>
+<label style="display:block;margin:10px 0">Picha au video (si lazima)</label>
+<input id="postFile" type="file" accept="image/*,video/*">
+<button class="btn primary" style="width:100%;margin-top:10px">Chapisha</button>
+</form>
+<div id="postMessage" class="message"></div>
+</div>
+<h3 style="color:#ffd600;margin-top:25px">Machapisho ya NZIKI</h3>
+<div id="feedList">Inapakia machapisho...</div>
+</div>
+<div id="profileTab" class="section hidden">
+<div class="card">
+<h3>Wasifu wangu</h3>
+<div id="profileInfo" class="profile-info"></div>
+<form id="profileForm">
+<input id="profileName" placeholder="Jina lako">
+<input id="profileUsername" placeholder="Username">
+<textarea id="profileBio" placeholder="Kuhusu mimi"></textarea>
+<button class="btn secondary">Hifadhi wasifu</button>
+</form>
+<div id="profileMessage" class="message"></div>
+</div>
+</div>
+<div id="musicTab" class="section hidden">
+<div class="card">
+<h3>Pakia muziki wako</h3>
+<form id="musicForm">
+<input id="musicTitle" placeholder="Jina la wimbo" required>
+<input id="musicArtist" placeholder="Jina la msanii" required>
+<textarea id="musicDescription" placeholder="Maelezo ya wimbo"></textarea>
+<label>Faili la muziki</label>
+<input id="musicFile" type="file" accept="audio/*" required>
+<label>Picha ya wimbo (si lazima)</label>
+<input id="musicCover" type="file" accept="image/*">
+<button class="btn primary" style="width:100%">Pakia wimbo</button>
+</form>
+<div id="musicMessage" class="message"></div>
+</div>
+<h3 style="color:#ffd600;margin-top:25px">Muziki wa NZIKI</h3>
+<div id="musicList">Inapakia muziki...</div>
+</div>
 </section>
-
 </main>
-
-<footer>© 2026 NZIKI platform. All rights reserved.</footer>
-
+<footer>© 2026 NZIKI Platform. All rights reserved.</footer>
 <script>
-const SUPABASE_URL = "https://wukayeyndykpolofyiuz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_woWzhDpXRwSX44XkGjabNw_NQmJMwJc";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-function hideAll() {
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("signup").classList.add("hidden");
-  document.getElementById("dashboard").classList.add("hidden");
-}
-
-function showHome() {
-  hideAll();
-  document.getElementById("home").classList.remove("hidden");
-}
-
-function showLogin() {
-  hideAll();
-  document.getElementById("login").classList.remove("hidden");
-}
-
-function showSignup() {
-  hideAll();
-  document.getElementById("signup").classList.remove("hidden");
-}
-
-function showDashboard(user) {
-  hideAll();
-  document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("userEmail").textContent = user.email;
-}
-
-document.getElementById("signupForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const message = document.getElementById("signupMessage");
-  const name = document.getElementById("signupName").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
-
-  message.textContent = "Inatengeneza akaunti...";
-
-  const {data, error} = await db.auth.signUp({
-    email: email,
-    password: password,
-    options: {
-      data: {full_name: name}
-    }
-  });
-
-  if (error) {
-    message.textContent = "Imeshindikana: " + error.message;
-    return;
-  }
-
-  if (data.session) {
-    showDashboard(data.user);
-  } else {
-    message.textContent = "Akaunti imetengenezwa! Angalia barua pepe yako kuthibitisha akaunti, kisha ingia.";
-    document.getElementById("signupForm").reset();
-  }
-});
-
-document.getElementById("loginForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const message = document.getElementById("loginMessage");
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  message.textContent = "Inaingia...";
-
-  const {data, error} = await db.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  if (error) {
-    message.textContent = "Imeshindikana: " + error.message;
-    return;
-  }
-
-  showDashboard(data.user);
-});
-
-async function logout() {
-  const {error} = await db.auth.signOut();
-
-  if (error) {
-    alert("Imeshindikana kutoka: " + error.message);
-    return;
-  }
-
-  showHome();
-}
-
-db.auth.getSession().then(({data}) => {
-  if (data.session) {
-    showDashboard(data.session.user);
-  } else {
-    showHome();
-  }
-});
-
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_IN" && session) {
-    showDashboard(session.user);
-  }
-});
+const SUPABASE_URL="https://wukayeyndykpolofyiuz.supabase.co";
+const SUPABASE_KEY="sb_publishable_woWzhDpXRwSX44XkGjabNw_NQmJMwJc";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+function hideAll(){["home","login","signup","dashboard"].forEach(id=>document.getElementById(id).classList.add("hidden"))}
+function showHome(){hideAll();document.getElementById("home").classList.remove("hidden")}
+function showLogin(){hideAll();document.getElementById("login").classList.remove("hidden")}
+function showSignup(){hideAll();document.getElementById("signup").classList.remove("hidden")}
+function showDashboard(user){currentUser=user;hideAll();document.getElementById("dashboard").classList.remove("hidden");document.getElementById("userEmail").textContent=user.email;loadProfile();loadFeed();loadMusic()}
+function showTab(tab){["feed","profile","music"].forEach(t=>document.getElementById(t+"Tab").classList.toggle("hidden",t!==tab));if(tab==="feed")loadFeed();if(tab==="music")loadMusic();if(tab==="profile")loadProfile()}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+async function signedUrl(bucket,path){if(!path)return null;const {data,error}=await db.storage.from(bucket).createSignedUrl(path,3600);if(error){console.error(error);return null}return data.signedUrl}
+document.getElementById("signupForm").addEventListener("submit",async e=>{e.preventDefault();const message=document.getElementById("signupMessage");message.textContent="Inatengeneza akaunti...";const name=document.getElementById("signupName").value.trim();const email=document.getElementById("signupEmail").value.trim();const password=document.getElementById("signupPassword").value;const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});if(error){message.textContent="Imeshindikana: "+error.message;return}if(data.session){showDashboard(data.user)}else{message.textContent="Akaunti imetengenezwa. Thibitisha barua pepe yako kisha ingia.";e.target.reset()}});
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const message=document.getElementById("loginMessage");message.textContent="Inaingia...";const {data,error}=await db.auth.signInWithPassword({email:document.getElementById("loginEmail").value.trim(),password:document.getElementById("loginPassword").value});if(error){message.textContent="Imeshindikana: "+error.message;return}showDashboard(data.user)});
+async function logout(){const {error}=await db.auth.signOut();if(error){alert(error.message);return}currentUser=null;showHome()}
+async function loadProfile(){if(!currentUser)return;const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();if(error){document.getElementById("profileMessage").textContent=error.message;return}if(!data)return;document.getElementById("profileName").value=data.full_name||"";document.getElementById("profileUsername").value=data.username||"";document.getElementById("profileBio").value=data.bio||"";document.getElementById("profileInfo").innerHTML="<p><b>Jina:</b> "+safeText(data.full_name||"")+"</p><p><b>Username:</b> "+safeText(data.username||"")+"</p><p><b>Kuhusu:</b> "+safeText(data.bio||"")+"</p>"}
+document.getElementById("profileForm").addEventListener("submit",async e=>{e.preventDefault();const message=document.getElementById("profileMessage");message.textContent="Inahifadhi...";const values={full_name:document.getElementById("profileName").value.trim(),username:document.getElementById("profileUsername").value.trim()||null,bio:document.getElementById("profileBio").value.trim()};const {error}=await db.from("profiles").update(values).eq("id",currentUser.id);message.textContent=error?"Imeshindikana: "+error.message:"Wasifu umehifadhiwa!";if(!error)loadProfile()});
+document.getElementById("postForm").addEventListener("submit",async e=>{e.preventDefault();const message=document.getElementById("postMessage");message.textContent="Inachapisha...";const content=document.getElementById("postContent").value.trim();const file=document.getElementById("postFile").files[0];if(!content&&!file){message.textContent="Andika ujumbe au chagua picha/video.";return}let path=null,mediaType=null;if(file){mediaType=file.type.startsWith("video/")?"video":"image";const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");path=currentUser.id+"/"+Date.now()+"_"+safeName;const {error}=await db.storage.from("nziki-posts").upload(path,file);if(error){message.textContent="Tatizo la kupakia faili: "+error.message;return}}const {error}=await db.from("posts").insert({user_id:currentUser.id,content,media_path:path,media_type:mediaType});if(error){message.textContent="Imeshindikana kuchapisha: "+error.message;return}e.target.reset();message.textContent="Umechapisha!";loadFeed()});
+async function loadFeed(){const list=document.getElementById("feedList");list.textContent="Inapakia...";const {data:posts,error}=await db.from("posts").select("*").order("created_at",{ascending:false}).limit(50);if(error){list.textContent="Tatizo: "+error.message;return}if(!posts.length){list.textContent="Bado hakuna machapisho. Kuwa wa kwanza kuchapisha!";return}const ids=[...new Set(posts.map(p=>p.user_id))];const {data:profiles}=await db.from("profiles").select("id,full_name,username").in("id",ids);const profileMap={};(profiles||[]).forEach(p=>profileMap[p.id]=p);const postIds=posts.map(p=>p.id);const {data:likes}=await db.from("post_likes").select("post_id,user_id").in("post_id",postIds);const {data:comments}=await db.from("post_comments").select("id,post_id,user_id,comment,created_at").in("post_id",postIds).order("created_at",{ascending:true});list.innerHTML="";for(const post of posts){const author=profileMap[post.user_id]||{};const postLikes=(likes||[]).filter(l=>l.post_id===post.id);const liked=postLikes.some(l=>l.user_id===currentUser.id);const postComments=(comments||[]).filter(c=>c.post_id===post.id);let media="";if(post.media_path){const url=await signedUrl("nziki-posts",post.media_path);if(url&&post.media_type==="image")media='<img src="'+url+'" alt="Picha ya chapisho">';if(url&&post.media_type==="video")media='<video controls src="'+url+'"></video>'}const article=document.createElement("article");article.className="post";article.innerHTML=`<div class="post-head"><strong>${safeText(author.full_name||author.username||"Mtumiaji wa NZIKI")}</strong><small>${new Date(post.created_at).toLocaleString("sw-TZ")}</small></div><p>${safeText(post.content)}</p>${media}<div class="post-actions"><button class="${liked?"liked":""}" data-like="${post.id}">${liked?"❤️ Unlike":"🤍 Like"} (${postLikes.length})</button><button type="button">💬 Comments (${postComments.length})</button></div><div class="comments">${postComments.map(c=>'<div class="comment">'+safeText(c.comment)+'</div>').join("")}</div><form class="commentForm" data-post="${post.id}"><input name="comment" placeholder="Andika maoni..." required><button class="btn secondary">Tuma</button></form>`;list.appendChild(article)}}
+document.getElementById("feedList").addEventListener("click",async e=>{const likeId=e.target.dataset.like;if(!likeId)return;const {data:existing,error:findError}=await db.from("post_likes").select("id").eq("post_id",likeId).eq("user_id",currentUser.id).maybeSingle();if(findError){alert(findError.message);return}if(existing){const {error}=await db.from("post_likes").delete().eq("id",existing.id);if(error)alert(error.message)}else{const {error}=await db.from("post_likes").insert({post_id:likeId,user_id:currentUser.id});if(error)alert(error.message)}loadFeed()});
+document.getElementById("feedList").addEventListener("submit",async e=>{if(!e.target.matches(".commentForm"))return;e.preventDefault();const postId=e.target.dataset.post;const comment=e.target.elements.comment.value.trim();if(!comment)return;const {error}=await db.from("post_comments").insert({post_id:postId,user_id:currentUser.id,comment});if(error){alert(error.message);return}loadFeed()});
+document.getElementById("musicForm").addEventListener("submit",async e=>{e.preventDefault();const message=document.getElementById("musicMessage");message.textContent="Inapakia muziki...";const title=document.getElementById("musicTitle").value.trim();const artist=document.getElementById("musicArtist").value.trim();const description=document.getElementById("musicDescription").value.trim();const file=document.getElementById("musicFile").files[0];const cover=document.getElementById("musicCover").files[0];if(!file){message.textContent="Chagua faili la muziki.";return}const audioPath=currentUser.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {error:audioError}=await db.storage.from("nziki-music").upload(audioPath,file);if(audioError){message.textContent="Tatizo la muziki: "+audioError.message;return}let coverPath=null;if(cover){coverPath=currentUser.id+"/"+Date.now()+"_"+cover.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {error}=await db.storage.from("nziki-music").upload(coverPath,cover);if(error){message.textContent="Tatizo la picha: "+error.message;return}}const {error}=await db.from("music_tracks").insert({user_id:currentUser.id,title,artist,description,audio_path:audioPath,cover_path:coverPath});if(error){message.textContent="Imeshindikana kuhifadhi wimbo: "+error.message;return}e.target.reset();message.textContent="Wimbo umepakiwa!";loadMusic()});
+async function loadMusic(){const list=document.getElementById("musicList");list.textContent="Inapakia muziki...";const {data,error}=await db.from("music_tracks").select("*").order("created_at",{ascending:false}).limit(50);if(error){list.textContent="Tatizo: "+error.message;return}if(!data.length){list.textContent="Bado hakuna nyimbo zilizopakiwa.";return}list.innerHTML="";for(const track of data){const url=await signedUrl("nziki-music",track.audio_path);const cover=track.cover_path?await signedUrl("nziki-music",track.cover_path):null;const div=document.createElement("div");div.className="track";div.innerHTML=`<h3>${safeText(track.title)}</h3><p>Msanii: ${safeText(track.artist)}</p><p>${safeText(track.description||"")}</p>${cover?'<img src="'+cover+'" style="width:100%;max-height:200px;object-fit:contain">':""}${url?'<audio controls preload="none" src="'+url+'"></audio>':"<p>Faili la muziki halijapatikana.</p>"}<small>${new Date(track.created_at).toLocaleDateString("sw-TZ")}</small>`;list.appendChild(div)}}
+db.auth.getSession().then(({data,error})=>{if(error){console.error(error);showHome();return}if(data.session)showDashboard(data.session.user);else showHome()});
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session)showDashboard(session.user);if(event==="SIGNED_OUT"){currentUser=null;showHome()}});
 </script>
-
 </body>
 </html>
