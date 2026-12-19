@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>NZIKI platform</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #111111;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 7%;
+      border-bottom: 1px solid #333;
+    }
+
+    .logo {
+      font-size: 34px;
+      font-weight: 900;
+      color: #ffd600;
+      letter-spacing: 2px;
+    }
+
+    .logo small {
+      display: block;
+      color: white;
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 90px 20px 70px;
+      background:
+        radial-gradient(ellipse at center, #5b1015 0%, #241012 40%, #111 75%);
+    }
+
+    .music {
+      font-size: 65px;
+      margin-bottom: 25px;
+      color: #ffd600;
+      letter-spacing: 12px;
+    }
+
+    h1 {
+      font-size: clamp(45px, 9vw, 85px);
+      color: #d71920;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+
+    .platform {
+      color: #d4af37;
+      font-size: 17px;
+      letter-spacing: 9px;
+      margin: 5px 0 25px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+      color: #eeeeee;
+      font-size: 17px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: #d71920;
+      color: white;
+    }
+
+    .secondary {
+      background: #ffd600;
+      color: #111;
+    }
+
+    .features {
+      padding: 55px 7%;
+      text-align: center;
+    }
+
+    .features h2 {
+      color: #d4af37;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #202020;
+      border: 1px solid #444;
+      border-radius: 12px;
+      padding: 28px 15px;
+    }
+
+    .card span {
+      font-size: 35px;
+    }
+
+    .card h3 {
+      color: #ffd600;
+      margin: 15px 0 10px;
+    }
+
+    .card p {
+      color: #ccc;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #aaa;
+      border-top: 1px solid #333;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 18px;
+      }
+
+      nav a {
+        margin-left: 9px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      NZIKI
+      <small>platform</small>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Huduma</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+
+      <div class="music">♫ ♪ 🎧 ♪ ♫</div>
+
+      <h1>NZIKI</h1>
+      <div class="platform">platform</div>
+
+      <p>
+        Jukwaa la kukuza na kutangaza video zako.
+        Ungana na watazamaji halisi, gundua maudhui
+        mapya na panua hadhira yako.
+      </p>
+
+      <div class="buttons">
+        <a class="btn primary" href="#login">Ingia</a>
+        <a class="btn secondary" href="#signup">Jisajili</a>
+      </div>
+
+    </section>
+
+    <section class="features" id="services">
+      <h2>Huduma za NZIKI</h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <span>▶️</span>
+          <h3>YouTube</h3>
+          <p>Tangaza video zako za YouTube na Shorts.</p>
+        </div>
+
+        <div class="card">
+          <span>🎵</span>
+          <h3>TikTok</h3>
+          <p>Wafikie watazamaji wa maudhui ya TikTok.</p>
+        </div>
+
+        <div class="card">
+          <span>🌐</span>
+          <h3>Facebook</h3>
+          <p>Panua usambazaji wa video zako Facebook.</p>
+        </div>
+
+        <div class="card">
+          <span>🤝</span>
+          <h3>Mialiko</h3>
+          <p>Alika watu wengine kujiunga na NZIKI.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 NZIKI platform. All rights reserved.
+  </footer>
+
+</body>
+</html>
